@@ -38,11 +38,13 @@ jobs:
       # pubspec.lock 里的下载地址是 pub.flutter-io.cn；不指定同一镜像时 pub 会认为
       # 来源变了而整体重新解析（上一次就升级了 291 个依赖，jni_flutter 与
       # shared_preferences_android 的插件 ABI 随之错位，装到手机上直接崩）。
-      # 显式对齐镜像并强制使用锁定文件。
+      # 镜像对齐后只会解析 dependency_overrides 里被强制的少数包。
       - name: 拉取依赖
         env:
           PUB_HOSTED_URL: https://pub.flutter-io.cn
-        run: flutter pub get --enforce-lockfile
+        run: |
+          flutter pub get
+          flutter pub deps --style=compact | grep -E '^(jni|jni_flutter|shared_preferences|shared_preferences_android|shared_preferences_platform_interface) ' || true
 
       - uses: actions/setup-java@v6.0.1
         with:

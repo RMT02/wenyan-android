@@ -204,6 +204,11 @@ dependency_overrides:
   # 固定到与上面 git 版 jni(1.1.0) 匹配的一版；不固定时 CI 会拉到 1.1.0，
   # 其生成的绑定要求 package:jni ^1.2.0，编译直接失败。
   jni_flutter: 1.0.4+1
+  # shared_preferences_android 2.5.x 改用 jni 直连（lib/src/messages_async.g.jni.dart），
+  # 与本仓 git 版 jni(1.1.0) 的方法查找不兼容：App 一启动就抛
+  # PlatformException(NoSuchMethodError: ...SharedPreferencesAsyncApiRegistrar.getAll)。
+  # 2.4.3 仍是纯 method channel 实现，退回去即可正常启动。
+  shared_preferences_android: 2.4.3
   webcrypto:
     git:
       url: https://github.com/poppingmoon/webcrypto.dart
