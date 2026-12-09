@@ -93,7 +93,7 @@ class _WenyanTurnstileFieldState extends State<WenyanTurnstileField> {
       height: _height,
       child: InAppWebView(
         key: ValueKey<int>(_generation),
-        initialUrlRequest: URLRequest(url: wenyanTurnstilePageUrl),
+        initialUrlRequest: URLRequest(url: WebUri(wenyanTurnstilePageUrl.toString())),
         initialSettings: InAppWebViewSettings(
           transparentBackground: true,
           javaScriptEnabled: true,
