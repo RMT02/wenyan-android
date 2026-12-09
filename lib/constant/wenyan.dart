@@ -26,6 +26,22 @@ String get wenyanServerUrlString => String.fromCharCodes(
 /// 闻言服务器地址。
 final Uri wenyanServerUrl = Uri.parse(wenyanServerUrlString);
 
+/// 内嵌人机验证页面使用的虚拟源地址。
+///
+/// Cloudflare Turnstile 会校验调用页的域名，而用 `initialData` 加载的内嵌页面
+/// 默认只有 `about:blank`。把 baseUrl 设成站点自身路径，页面 origin 就是闻言
+/// 实例，域名校验才能通过；也正因如此，组件不必依赖服务器上的任何静态文件。
+Uri get wenyanTurnstileBaseUrl =>
+    wenyanServerUrl.replace(pathSegments: const ['vite', '']);
+
+/// 拿不到站点密钥时兜底用的 Turnstile 站点密钥（公开值，不是机密）。
+const wenyanTurnstileFallbackSiteKey = '0x4AAAAAAGnwyNpYlytK33Pp';
+
+/// 注册前必须阅读的「注意事项」页面，与网页端指向同一地址。
+final Uri wenyanSignupNotesUrl = Uri.parse(
+  'https://rmt02.github.io/servercepage/notes.html',
+);
+
 /// 应用名称。
 const wenyanAppName = '闻言';
 
