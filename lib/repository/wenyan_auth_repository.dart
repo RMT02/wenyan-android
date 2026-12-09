@@ -49,7 +49,7 @@ class WenyanInstanceMeta {
       emailRequiredForSignup = false,
       disableRegistration = false;
 
-  factory WenyanInstanceMeta.fromJson(final Map<String, dynamic> json) {
+  factory WenyanInstanceMeta.fromJson(Map<String, dynamic> json) {
     final siteKey = json['turnstileSiteKey'];
     final rules = json['serverRules'];
     return WenyanInstanceMeta(
@@ -92,12 +92,12 @@ class WenyanInstanceMeta {
   bool get requiresServerRules => serverRules.isNotEmpty;
 
   /// HTTP 上的字段可能是 `""`，这里统一收敛成 `null`。
-  static String? _nonEmptyString(final Object? value) =>
+  static String? _nonEmptyString(Object? value) =>
       value is String && value.isNotEmpty ? value : null;
 
   /// 后端已经明确要求人机验证、但这次没取到站点密钥时，补一个可用的密钥。
   WenyanInstanceMeta withTurnstileRequired({
-    required final String fallbackSiteKey,
+    required String fallbackSiteKey,
   }) {
     if (turnstileEnabled && turnstileSiteKey.isNotEmpty) return this;
     return WenyanInstanceMeta(

@@ -1,7 +1,7 @@
 name: aria
 description: "闻言：面向单一实例的社交客户端。"
 publish_to: "none"
-version: 1.0.7+8
+version: 1.0.8+9
 
 environment:
   sdk: ">=3.13.0 <4.0.0"
@@ -201,6 +201,9 @@ dependency_overrides:
       url: https://github.com/poppingmoon/native
       ref: 1790e35a29f93d6afef66d93a58eaf60bc7796bc
       path: pkgs/jni
+  # 固定到与上面 git 版 jni(1.1.0) 匹配的一版；不固定时 CI 会拉到 1.1.0，
+  # 其生成的绑定要求 package:jni ^1.2.0，编译直接失败。
+  jni_flutter: 1.0.4+1
   webcrypto:
     git:
       url: https://github.com/poppingmoon/webcrypto.dart

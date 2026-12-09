@@ -11,12 +11,18 @@ import '../../constant/wenyan.dart';
 ///
 /// 页面完全内嵌（不依赖服务器上的静态文件），但 baseUrl 指向闻言实例，
 /// 这样 Cloudflare 的域名校验才会通过。
-class const WenyanTurnstileField(
-  super.key, {
-  required final String siteKey,
-  required final bool dark,
-  required final ValueChanged<String?> onChanged,
-}) extends StatefulWidget {
+class WenyanTurnstileField extends StatefulWidget {
+  const WenyanTurnstileField({
+    super.key,
+    required this.siteKey,
+    required this.dark,
+    required this.onChanged,
+  });
+
+  final String siteKey;
+  final bool dark;
+  final ValueChanged<String?> onChanged;
+
   @override
   State<WenyanTurnstileField> createState() => _WenyanTurnstileFieldState();
 }
@@ -54,7 +60,7 @@ class _WenyanTurnstileFieldState extends State<WenyanTurnstileField> {
     });
   }
 
-  String? _firstArgument(List<dynamic> arguments) =>
+  Object? _firstArgument(List<dynamic> arguments) =>
       arguments.isEmpty ? null : arguments.first;
 
   @override
