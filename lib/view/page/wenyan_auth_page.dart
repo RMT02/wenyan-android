@@ -50,7 +50,11 @@ class const WenyanAuthPage({super.key, final String? query})
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final currentMeta = meta.value;
     final captchaNeeded = currentMeta?.turnstileEnabled ?? false;
-    final canSubmit = !busy.value;
+    // 与网页端一致：需要人机验证、尚未拿到 token 时，提交按钮保持不可用。
+    final captchaSatisfied = !captchaNeeded ||
+        pendingEmail.value ||
+        (captchaToken.value?.isNotEmpty ?? false);
+    final canSubmit = !busy.value && captchaSatisfied;
 
     WenyanAuthRepository repository() =>
         WenyanAuthRepository(ref.read(dioProvider));
@@ -370,6 +374,18 @@ class const WenyanAuthPage({super.key, final String? query})
                                 onChanged: (token) =>
                                     captchaToken.value = token,
                               ),
+                              if (captchaToken.value?.isEmpty ?? true)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 6),
+                                  child: Text(
+                                    '请先完成人机验证',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color:
+                                          Theme.of(context).colorScheme.outline,
+                                    ),
+                                  ),
+                                ),
                             ],
                             const SizedBox(height: 20),
                             SizedBox(
